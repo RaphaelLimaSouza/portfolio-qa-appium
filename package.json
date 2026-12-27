@@ -1,0 +1,36 @@
+{
+  "name": "portfolio-qa-appium",
+  "version": "1.0.0",
+  "description": "Automação mobile Android com Appium 3, WebdriverIO 9 e TypeScript",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Raphael Lima de Souza",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "app:baixar": "bash scripts/baixar-app.sh",
+    "test:android": "wdio run config/wdio.android.conf.ts",
+    "test:smoke": "wdio run config/wdio.android.conf.ts --mochaOpts.grep @smoke",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "relatorio": "allure generate allure-results -o allure-report --clean && allure open allure-report"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@wdio/allure-reporter": "9.33.1",
+    "@wdio/appium-service": "9.33.1",
+    "@wdio/cli": "9.33.1",
+    "@wdio/globals": "9.33.1",
+    "@wdio/local-runner": "9.33.1",
+    "@wdio/mocha-framework": "9.33.1",
+    "@wdio/spec-reporter": "9.33.1",
+    "appium": "3.9.1",
+    "appium-uiautomator2-driver": "6.9.3",
+    "eslint": "9.39.5",
+    "eslint-plugin-wdio": "9.33.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0"
+  }
+}
