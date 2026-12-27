@@ -1,35 +1,26 @@
 import { $ } from '@wdio/globals';
 import BaseScreen from './BaseScreen.js';
 
-const MAX_ROLAGENS = 8;
+const LOGO = 'WebdriverIO logo';
 
 class SwipeScreen extends BaseScreen {
   constructor() {
     super('~Swipe-screen');
   }
 
-  get logo() { return $('~WebdriverIO logo'); }
+  get logo() { return $(`~${LOGO}`); }
 
   /**
-   * Rola para baixo com o gesto nativo do UiAutomator2 até o logo aparecer.
-   * O gesto é feito sobre a área da tela (o contêiner em si não é o elemento rolável).
+   * Usa o UiScrollable do próprio Android: ele rola a lista vertical
+   * até o elemento entrar na tela, sem calcular coordenadas.
    */
   async rolarAteOLogo(): Promise<void> {
-    const { x, y } = await this.tela.getLocation();
-    const { width, height } = await this.tela.getSize();
+    const seletor =
+      'android=new UiScrollable(new UiSelector().scrollable(true).instance(0))' +
+      '.setAsVerticalList().setMaxSearchSwipes(10)' +
+      `.scrollIntoView(new UiSelector().description("${LOGO}"))`;
 
-    for (let i = 0; i < MAX_ROLAGENS; i++) {
-      if (await this.logo.isDisplayed()) return;
-
-      await driver.execute('mobile: scrollGesture', {
-        left: Math.round(x),
-        top: Math.round(y),
-        width: Math.round(width),
-        height: Math.round(height),
-        direction: 'down',
-        percent: 0.75,
-      });
-    }
+    await $(seletor).waitForExist({ timeout: 30_000 });
   }
 }
 
