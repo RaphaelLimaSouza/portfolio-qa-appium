@@ -66,6 +66,7 @@ Requisitos: **Node 20+**, **Java 17**, **Android SDK** (`ANDROID_HOME` configura
 
 ```bash
 npm ci
+npm run appium:driver     # instala o UiAutomator2 na versão travada
 npm run app:baixar        # baixa o APK e confere o SHA-256
 npm run test:android      # todos os testes
 npm run test:smoke        # só os marcados com @smoke
@@ -82,13 +83,13 @@ src/screens/     telas do app (Screen Object Model)
 src/components/  barra de abas, alerta nativo, dropdown
 src/data/        massa de teste
 test/specs/      cenários
-scripts/         download do app com verificação de integridade
+scripts/         instalação do driver e download do app com verificação de integridade
 ```
 
 ## 🧭 Decisões técnicas
 
 - **Accessibility id primeiro:** é o seletor mais rápido e o mesmo nas duas plataformas. XPath só onde o Android não expõe outro caminho (alerta e dropdown).
-- **Appium como dependência do projeto:** a versão do Appium e do driver fica travada no `package.json`, então o CI e a máquina local rodam exatamente o mesmo.
+- **Versões travadas:** o Appium fica no `package.json` e o driver UiAutomator2 é instalado pela CLI do Appium numa versão fixa (`scripts/instalar-driver.sh`), então o CI e a máquina local rodam exatamente o mesmo.
 - **Nova tentativa só no CI e só por arquivo:** absorve instabilidade do emulador sem esconder teste quebrado na máquina local.
 - **Sem `pause` para esperar tela:** as esperas são por elemento. O único `pause` está no teste negativo, onde é preciso dar tempo para um alerta indevido aparecer.
 - **App fora do repositório:** o APK é baixado no pipeline e verificado por hash, em vez de versionar 100 MB de binário.

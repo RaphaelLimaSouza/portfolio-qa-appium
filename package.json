@@ -11,6 +11,7 @@
   },
   "scripts": {
     "app:baixar": "bash scripts/baixar-app.sh",
+    "appium:driver": "bash scripts/instalar-driver.sh",
     "test:android": "wdio run config/wdio.android.conf.ts",
     "test:smoke": "wdio run config/wdio.android.conf.ts --mochaOpts.grep @smoke",
     "lint": "eslint .",
@@ -27,7 +28,7 @@
     "@wdio/mocha-framework": "9.33.1",
     "@wdio/spec-reporter": "9.33.1",
     "appium": "3.9.1",
-    "appium-uiautomator2-driver": "6.9.3",
+    "appium-uiautomator2-driver": "^6.9.3",
     "eslint": "9.39.5",
     "eslint-plugin-wdio": "9.33.1",
     "typescript": "5.9.3",
