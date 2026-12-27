@@ -29,11 +29,11 @@
 |---|---|
 | **Screen Object Model** com tela base e componentes reutilizáveis | `src/screens`, `src/components` |
 | **Seletores por accessibility id**, estáveis e iguais no Android e no iOS | `$('~input-email')` |
-| **Gestos nativos**: rolagem até o elemento e listas | `SwipeScreen`, `FormsScreen` |
+| **Gestos nativos** do UiAutomator2 (`mobile: swipeGesture`) e rolagem até o elemento | `SwipeScreen`, `FormsScreen` |
 | **Alertas nativos** e **dropdown** do Android | `Alerta`, `Seletor` |
 | **Teste orientado a dados** (um caso por opção) | `formularios.spec.ts` |
 | **Massa dinâmica**: e-mail único por execução no cadastro | `src/data/usuarios.ts` |
-| **Evidência só quando falha**: print anexado ao Allure | `afterTest` em `config/wdio.shared.conf.ts` |
+| **Evidência só quando falha**: print e XML da tela anexados ao Allure | `afterTest` em `config/wdio.shared.conf.ts` |
 | **Emulador no CI** com KVM, AVD em cache e animações desligadas | `.github/workflows/mobile.yml` |
 | **Integridade do app**: o APK só é usado se o SHA-256 bater | `scripts/baixar-app.sh` |
 | **Portão de qualidade antes do emulador**: lint e TypeScript estrito | job `Lint e tipos` |
@@ -44,7 +44,7 @@
 |---|---|
 | **Login e cadastro** | entra com credenciais válidas `@smoke` · cadastra um usuário novo |
 | **Formulários** | texto digitado aparece no resultado `@smoke` · chave liga e desliga · 3 opções do dropdown · alerta fecha pelos 3 botões · botão inativo não abre alerta |
-| **Gestos** | rolagem vertical até o logo escondido |
+| **Gestos** | swipe horizontal no carrossel e volta ao primeiro card |
 
 **10 testes** contra o [WebdriverIO Native Demo App](https://github.com/webdriverio/native-demo-app), um app público feito para treinar automação.
 
@@ -92,6 +92,8 @@ scripts/         instalação do driver e download do app com verificação de i
 - **Versões travadas:** o Appium fica no `package.json` e o driver UiAutomator2 é instalado pela CLI do Appium numa versão fixa (`scripts/instalar-driver.sh`), então o CI e a máquina local rodam exatamente o mesmo.
 - **Nova tentativa só no CI e só por arquivo:** absorve instabilidade do emulador sem esconder teste quebrado na máquina local.
 - **Sem `pause` para esperar tela:** as esperas são por elemento. O único `pause` está no teste negativo, onde é preciso dar tempo para um alerta indevido aparecer.
+- **Seletor decidido pela hierarquia real da tela:** o cenário de gestos foi definido a partir do XML capturado no emulador. O `testID` do React Native vira `resource-id` no Android, e o swipe usa `mobile: swipeGesture` dentro dos limites do carrossel.
+- **Evidência completa na falha:** além do print, o XML da tela vai anexado ao Allure, o que permite investigar seletor quebrado sem rodar de novo.
 - **App fora do repositório:** o APK é baixado no pipeline e verificado por hash, em vez de versionar 100 MB de binário.
 
 ---
