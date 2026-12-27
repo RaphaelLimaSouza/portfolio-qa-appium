@@ -1,4 +1,9 @@
 import { mkdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
+// Drivers do Appium ficam fora do projeto (mesmo local usado por scripts/instalar-driver.sh).
+process.env.APPIUM_HOME ??= join(homedir(), '.appium');
 
 const emCI = Boolean(process.env.CI);
 
