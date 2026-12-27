@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      wdio:
+        patterns: ['@wdio/*', 'webdriverio']
+      appium:
+        patterns: ['appium', 'appium-*']
+      ferramentas:
+        patterns: ['eslint*', 'typescript*', '@types/*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
