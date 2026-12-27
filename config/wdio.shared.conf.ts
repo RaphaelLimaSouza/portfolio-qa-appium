@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import allure from '@wdio/allure-reporter';
 
 // Drivers do Appium ficam fora do projeto (mesmo local usado por scripts/instalar-driver.sh).
 process.env.APPIUM_HOME ??= join(homedir(), '.appium');
@@ -65,9 +66,11 @@ export const config: Omit<WebdriverIO.Config, 'capabilities'> = {
   },
 
   async afterTest(_test, _context, { passed }) {
-    // Evidência só quando falha: o print vai anexado ao relatório Allure.
+    // Evidência só quando falha: print e hierarquia da tela anexados ao relatório Allure.
     if (!passed) {
       await driver.takeScreenshot();
+      const hierarquia = await driver.getPageSource();
+      await allure.addAttachment('Hierarquia da tela (XML)', hierarquia, 'application/xml');
     }
   },
 };
