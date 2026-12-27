@@ -19,7 +19,7 @@
     "relatorio": "allure generate allure-results -o allure-report --clean && allure open allure-report"
   },
   "devDependencies": {
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "@wdio/allure-reporter": "9.33.1",
     "@wdio/appium-service": "9.33.1",
     "@wdio/cli": "9.33.1",
@@ -28,9 +28,9 @@
     "@wdio/mocha-framework": "9.33.1",
     "@wdio/spec-reporter": "9.33.1",
     "appium": "3.9.1",
-    "eslint": "9.39.5",
-    "eslint-plugin-wdio": "9.33.1",
-    "typescript": "5.9.3",
+    "eslint": "10.17.0",
+    "eslint-plugin-wdio": "10.2.0",
+    "typescript": "7.1.2",
     "typescript-eslint": "8.77.0"
   }
 }
