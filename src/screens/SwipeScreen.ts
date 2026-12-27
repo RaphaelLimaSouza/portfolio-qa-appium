@@ -1,26 +1,33 @@
 import { $ } from '@wdio/globals';
 import BaseScreen from './BaseScreen.js';
 
-const LOGO = 'WebdriverIO logo';
+export type Direcao = 'left' | 'right';
 
 class SwipeScreen extends BaseScreen {
   constructor() {
     super('~Swipe-screen');
   }
 
-  get logo() { return $(`~${LOGO}`); }
+  /** O testID do React Native vira resource-id no Android. */
+  private get carrossel() {
+    return $('android=new UiSelector().resourceId("Carousel")');
+  }
 
-  /**
-   * Usa o UiScrollable do próprio Android: ele rola a lista vertical
-   * até o elemento entrar na tela, sem calcular coordenadas.
-   */
-  async rolarAteOLogo(): Promise<void> {
-    const seletor =
-      'android=new UiScrollable(new UiSelector().scrollable(true).instance(0))' +
-      '.setAsVerticalList().setMaxSearchSwipes(10)' +
-      `.scrollIntoView(new UiSelector().description("${LOGO}"))`;
+  tituloDoCard(texto: string) {
+    return $(`android=new UiSelector().text("${texto}")`);
+  }
 
-    await $(seletor).waitForExist({ timeout: 30_000 });
+  /** Gesto nativo do UiAutomator2 dentro dos limites do carrossel. */
+  async deslizarCarrossel(direcao: Direcao): Promise<void> {
+    await driver.execute('mobile: swipeGesture', {
+      elementId: await this.carrossel.elementId,
+      direction: direcao,
+      percent: 0.75,
+    });
+  }
+
+  async posicaoX(texto: string): Promise<number> {
+    return (await this.tituloDoCard(texto).getLocation()).x;
   }
 }
 
